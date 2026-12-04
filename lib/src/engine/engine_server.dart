@@ -1,6 +1,7 @@
 import 'dart:io';
 
-import 'package:dox_http_native/dox_http_native.dart';
+import 'package:dox_core/dox_core.dart'
+    show isWebSocketUpgrade, upgradeWebSocket;
 
 import '../constants/engine_constants.dart';
 import '../utils/id_generator.dart';
@@ -91,7 +92,7 @@ class EngineServer implements EngineSessionStore {
       return;
     }
     bool isWebsocket = transport == transportWebsocket;
-    if (isWebsocket && !NativeWebSocket.isUpgradeRequest(request)) {
+    if (isWebsocket && !isWebSocketUpgrade(request)) {
       _responder.error(response, EngineError.badRequest);
       return;
     }
@@ -209,13 +210,11 @@ class EngineServer implements EngineSessionStore {
   }
 
   /// Compression is off. A small compressed message could grow very big
-  /// in memory. On the native server, a message over maxHttpBufferSize
-  /// bytes is closed with 1009 in Rust, before Dart reads it.
+  /// in memory. A message over maxHttpBufferSize bytes is closed with
+  /// 1009 before the handler reads it. dox_core picks the upgrade of the
+  /// server in use (dox_http_native or dox_http_server).
   Future<WebSocket> _upgradeSocket(HttpRequest request) {
-    return NativeWebSocket.upgrade(
-      request,
-      maxMessageSize: options.maxHttpBufferSize,
-    );
+    return upgradeWebSocket(request, maxMessageSize: options.maxHttpBufferSize);
   }
 
   /// True when a request with this `Origin` may use the server.
