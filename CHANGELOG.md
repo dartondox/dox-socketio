@@ -1,4 +1,4 @@
-## Unreleased
+## 3.2.3
 
 - Fixed: a WebSocket connection gave 500 on `dox_http_server` and on other servers that are not native. The upgrade now uses the server adapter of Dox (`DoxServer.adapter.upgradeWebSocket()`). This needs dox_core 3.2.12.
 
