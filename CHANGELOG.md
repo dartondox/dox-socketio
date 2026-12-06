@@ -1,3 +1,7 @@
+## Unreleased
+
+- Fixed: a WebSocket connection gave 500 on `dox_http_server` and on other servers that are not native. The upgrade now uses the server adapter of Dox (`DoxServer.adapter.upgradeWebSocket()`). This needs dox_core 3.2.12.
+
 ## 3.2.2
 
 - Fix: an event packet with no data (`2` or `20`) threw in the server. In Dox it logged one error per packet, and a plain `SocketIoServer().listen()` did not catch it. Now only CONNECT and DISCONNECT may have no data. Any other packet with no data is a parse error and closes that client. A JSON `null` counts as data, so `40null` and `1null` are refused too, as in Node.js.
