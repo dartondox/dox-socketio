@@ -6,7 +6,7 @@ import 'dart:io';
 
 import 'package:dox_core/dox_core.dart';
 import 'package:dox_socketio/dox_socketio.dart';
-import 'package:http/http.dart' as http;
+import 'package:dox_http_client/functions.dart' as http;
 import 'package:test/test.dart';
 
 import 'support/node_runner.dart';
@@ -108,7 +108,7 @@ void main() {
   test('emit and receive', () => scenario('emit-receive'), skip: skip);
 
   test('normal routes still work next to socket.io', () async {
-    http.Response res = await http.get(Uri.parse('$baseUrl/ping'));
+    http.DoxHttpClientResponse res = await http.get(Uri.parse('$baseUrl/ping'));
     expect(res.body, 'pong');
   });
 }

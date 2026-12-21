@@ -8,7 +8,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart' show Hmac, sha256;
 import 'package:dox_core/dox_core.dart';
 import 'package:dox_socketio/dox_socketio.dart';
-import 'package:http/http.dart' as http;
+import 'package:dox_http_client/functions.dart' as http;
 import 'package:ioredis/ioredis.dart';
 import 'package:socket_io_client/socket_io_client.dart' as sio;
 import 'package:test/test.dart';
@@ -848,7 +848,11 @@ void main() {
   });
 
   group('http auth', () {
-    Future<http.Response> auth(String? user, String socketId, String channel) {
+    Future<http.DoxHttpClientResponse> auth(
+      String? user,
+      String socketId,
+      String channel,
+    ) {
       return http.post(
         Uri.parse('$baseUrl/broadcasting/auth'),
         headers: <String, String>{
@@ -865,7 +869,11 @@ void main() {
 
     test('200 with a token that subscribes', () async {
       sio.Socket guest = await client();
-      http.Response res = await auth('alice', guest.id!, 'private-orders.1');
+      http.DoxHttpClientResponse res = await auth(
+        'alice',
+        guest.id!,
+        'private-orders.1',
+      );
       expect(res.statusCode, 200);
       String token =
           (jsonDecode(res.body) as Map<String, dynamic>)['auth'] as String;
@@ -874,7 +882,11 @@ void main() {
 
     test('presence token carries the member', () async {
       sio.Socket guest = await client();
-      http.Response res = await auth('bob', guest.id!, 'presence-chat.5');
+      http.DoxHttpClientResponse res = await auth(
+        'bob',
+        guest.id!,
+        'presence-chat.5',
+      );
       expect(res.statusCode, 200);
       String token =
           (jsonDecode(res.body) as Map<String, dynamic>)['auth'] as String;
