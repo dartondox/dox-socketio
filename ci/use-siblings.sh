@@ -25,7 +25,7 @@ set -euo pipefail
 
 # Each line: the repo, then package:folder for each package in it.
 siblings=(
-  "dox dox_annotation:packages/dox-annotation dox_builder:packages/dox-builder dox_cache:packages/dox-cache dox_core:packages/dox-core dox_http_server:packages/dox-http-server dox_io:packages/dox-io dox_convert:packages/dox-convert"
+  "dox dox_annotation:packages/dox-annotation dox_builder:packages/dox-builder dox_cache:packages/dox-cache dox_core:packages/dox-core dox_http_server:packages/dox-http-server dox_io:packages/dox-io dox_convert:packages/dox-convert dox_http_client:packages/dox-http-client"
   "dox-validation dox_validation:."
   "dox-openapi dox_openapi:."
   "ioredis ioredis:."
@@ -78,10 +78,17 @@ for entry in "${siblings[@]}"; do
     if [ "${p#*:}" = . ] && [ -f "$dir/packages/$repo/pubspec.yaml" ]; then
       path="$dir/packages/$repo"
     fi
-    # not in this branch of the repo (like dox_io before 3.3 is in main)
     if [ ! -f "$path/pubspec.yaml" ]; then
-      echo "${p%%:*}: not in $dir"
-      continue
+      # not on every branch: dox_io and dox_convert are new in 3.3, and
+      # dox_http_client moves from dox-http-native to dox in 3.3
+      case ${p%%:*} in
+        dox_io | dox_convert | dox_http_client)
+          echo "${p%%:*}: not in $dir"
+          continue
+          ;;
+      esac
+      echo "${p%%:*}: no pubspec.yaml in $path" >&2
+      exit 1
     fi
     out+="
   ${p%%:*}:
