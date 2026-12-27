@@ -259,6 +259,36 @@ void main() {
       );
     });
 
+    test('events have the same JSON as dart:convert', () {
+      // dart:convert is the reference: the package uses dox_convert
+      for (Object? data in <Object?>[
+        'quote " slash \\ line \n nul \u0000 \u2028',
+        for (String unit in <String>['a', 'é', '高', '🎉', '\uD800', '"\n'])
+          for (int n in <int>[1, 63, 64, 65, 5000]) unit * n,
+        <Object?>[0, -1, 1.5, 1e21, 1e-7, -0.0, 9223372036854775807, null],
+        <String, Object?>{
+          'a': true,
+          'é"': <Object?>[
+            <String, Object?>{},
+            <Object?>[],
+            DateTime.utc(2027).toIso8601String(),
+          ],
+        },
+      ]) {
+        List<Object?> event = <Object?>['name', data];
+        String text =
+            const SocketEncoder()
+                    .encode(
+                      SocketPacket(type: SocketPacketType.event, data: event),
+                    )
+                    .single
+                as String;
+        expect(text, '2${jsonEncode(event)}');
+        expect(SocketDecoder().add(text)!.data, jsonDecode(text.substring(1)));
+        expect(SharedText(text).frame, utf8.encode('4$text'));
+      }
+    });
+
     test('rejects bad packets', () {
       expect(() => SocketDecoder().add('9'), throwsFormatException);
       expect(() => SocketDecoder().add('/'), throwsFormatException);

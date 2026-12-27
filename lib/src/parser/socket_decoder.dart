@@ -1,5 +1,6 @@
-import 'dart:convert';
 import 'dart:typed_data';
+
+import 'package:dox_convert/dox_convert.dart';
 
 import '../constants/engine_constants.dart';
 import '../constants/socket_constants.dart';
@@ -171,12 +172,7 @@ class SocketDecoder {
     if (hasPayload) {
       _checkDepth(text, i);
       try {
-        // Parse from [i] on, with no copy of the text.
-        _OneValue value = _OneValue();
-        const JsonDecoder().startChunkedConversion(value)
-          ..addSlice(text, i, text.length, false)
-          ..close();
-        data = value.value;
+        data = jsonDecode(text.substring(i));
       } on FormatException {
         throw FormatException('invalid payload', text);
       }
@@ -247,15 +243,4 @@ class _DecodedText {
 
   final SocketPacket packet;
   final int attachments;
-}
-
-/// Keeps the one value of a chunked JSON decode.
-class _OneValue implements Sink<Object?> {
-  Object? value;
-
-  @override
-  void add(Object? data) => value = data;
-
-  @override
-  void close() {}
 }

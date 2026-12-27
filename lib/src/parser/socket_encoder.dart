@@ -1,5 +1,6 @@
-import 'dart:convert';
 import 'dart:typed_data';
+
+import 'package:dox_convert/dox_convert.dart';
 
 import '../constants/socket_constants.dart';
 import 'socket_packet.dart';
