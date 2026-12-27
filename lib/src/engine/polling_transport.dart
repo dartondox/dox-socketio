@@ -1,6 +1,7 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
+import 'package:dox_convert/dox_convert.dart';
 
 import '../constants/engine_constants.dart';
 import 'engine_packet.dart';

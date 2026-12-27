@@ -1,3 +1,8 @@
+## Unreleased
+
+- Faster: the package uses the JSON code and the UTF-8 code of `dox_convert`. On a local test of the parser (Linux, AOT), a chat event is approximately 2 times faster to write and 1.4 times faster to read. A list of 10 KB is approximately 3.5 times faster to write and 1.5 times faster to read. The JSON text and the errors do not change.
+- This package now depends on `dox_convert`.
+
 ## 3.2.3
 
 - Fixed: a WebSocket connection gave 500 on `dox_http_server` and on other servers that are not native. The upgrade now uses the server adapter of Dox (`DoxServer.adapter.upgradeWebSocket()`). This needs dox_core 3.2.12.

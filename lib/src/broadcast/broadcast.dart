@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart' show Hmac, sha256;
+import 'package:dox_convert/dox_convert.dart';
 import 'package:dox_core/dox_core.dart';
 
 import '../adapter/adapter.dart';

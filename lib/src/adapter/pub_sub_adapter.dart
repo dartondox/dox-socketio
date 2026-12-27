@@ -1,7 +1,8 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
+import 'package:dox_convert/dox_convert.dart';
 
 import '../constants/socket_constants.dart';
 import '../parser/socket_packet.dart';
