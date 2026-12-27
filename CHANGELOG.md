@@ -1,6 +1,7 @@
 ## Unreleased
 
-- Faster: the package uses the JSON code and the UTF-8 code of `dox_convert`. On a local test of the parser (Linux, AOT), a chat event is approximately 2 times faster to write and 1.4 times faster to read. A list of 10 KB is approximately 3.5 times faster to write and 1.5 times faster to read. The JSON text and the errors do not change.
+- Faster: the package uses the JSON code and the UTF-8 code of `dox_convert`. On a local test of the parser (Linux, AOT), a chat event is approximately 2 times faster to write and 1.4 times faster to read. A list of 10 KB is approximately 3.5 times faster to write and 1.5 times faster to read. The JSON text does not change. A list of hundreds of short texts that are not ASCII is approximately 10% slower to read.
+- Changed: data that is nested more than approximately 1,000 levels can give a `JsonTooDeepError` when you send it. Before, very deep data gave a `StackOverflowError`.
 - This package now depends on `dox_convert`.
 
 ## 3.2.3
